@@ -1,0 +1,26 @@
+{
+  "name": "microservices-backend",
+  "version": "1.0.0",
+  "description": "Simple microservices backend with API Gateway, User, Notes, and Notification services",
+  "private": true,
+  "scripts": {
+    "start:gateway": "node api-gateway/index.js",
+    "start:users": "node user-service/index.js",
+    "start:notes": "node notes-service/index.js",
+    "start:notifications": "node notification-service/index.js",
+    "start:all": "concurrently \"npm run start:gateway\" \"npm run start:users\" \"npm run start:notes\" \"npm run start:notifications\"",
+    "dev:gateway": "node --watch api-gateway/index.js",
+    "dev:users": "node --watch user-service/index.js",
+    "dev:notes": "node --watch notes-service/index.js",
+    "dev:notifications": "node --watch notification-service/index.js",
+    "dev": "concurrently \"npm run dev:gateway\" \"npm run dev:users\" \"npm run dev:notes\" \"npm run dev:notifications\""
+  },
+  "dependencies": {
+    "bullmq": "^5.12.0",
+    "concurrently": "^8.2.2",
+    "express": "^4.22.2",
+    "express-rate-limit": "^7.4.0",
+    "ioredis": "^5.4.1",
+    "mongoose": "^8.24.0"
+  }
+}
